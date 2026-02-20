@@ -1,0 +1,191 @@
+body {
+    margin: 0;
+    background: linear-gradient(#1c1c1c, #2c2c2c);
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+h1 {
+
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+}
+
+
+
+.container {
+    text-align: center;
+    display: block;
+    width: 50%;
+    margin: 0, 5, auto;
+}
+
+.clock {
+    width: 500px;
+    height: 500px;
+    margin: auto;
+
+    background-image: url("./assets/Cron.PNG");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    position: relative;
+    /* permite posicionar os números dentro */
+}
+
+.timer {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    font-size: 36px;
+    font-weight: bold;
+    color: white;
+    letter-spacing: 2px;
+
+    color: #e6f7ff;
+    text-shadow:
+        0 0 5px #00eaff,
+        0 0 10px #00eaff;
+
+    font-family: 'Courier New', monospace;
+}
+
+.buttons button {
+    margin: 10px;
+    padding: 15px 20px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+}
+
+#startPause {
+    background: #4caf50;
+    color: white;
+}
+
+#reset {
+    background: #777;
+    color: white;
+}
+
+#lap {
+    background: #00eaff;
+    color: white;
+}
+
+#startPause:hover {
+    background-color: #135015;
+}
+
+#reset:hover {
+    background-color: #ad0d0d;
+}
+
+#lap:hover {
+    background-color: #018f9c;
+}
+
+
+.laps {
+    margin-top: 5px;
+    margin-right: 80px;
+    text-align: left;
+    border-style: ridge;
+    border-radius: 8px;
+    border-color: #4caf50;
+    padding: 20px;
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+}
+
+/* 1. Define a largura da barra */
+.laps::-webkit-scrollbar {
+    width: 8px;
+}
+
+/* 2. Estiliza o 'trilho' (fundo) */
+.laps::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+/* 3. Estiliza a 'alça' (o que você arrasta) */
+.laps::-webkit-scrollbar-thumb {
+    background: #00eaff;
+    border-radius: 10px;
+    /* Deixa a alça arredondada */
+}
+
+/* 4. Cor ao passar o mouse na alça */
+.laps::-webkit-scrollbar-thumb:hover {
+    background: #018f9c;
+}
+
+
+.laps ul {
+    list-style: none;
+    padding: 0;
+}
+
+.laps li {
+    padding: 6px;
+    border-bottom: 1px solid #444;
+}
+
+
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+        /* Evita que o cronômetro encoste nas bordas da tela */
+    }
+
+    .container {
+        width: 100%;
+        max-width: 350px;
+        /* Garante que o container não fique largo demais */
+        padding: 15px;
+    }
+
+    #display {
+        font-size: 3rem;
+        /* Diminui um pouco o número para não quebrar linha */
+    }
+
+    .controls {
+        display: flex;
+        flex-direction: column;
+        /* Coloca os botões um embaixo do outro */
+        gap: 10px;
+    }
+
+    button {
+        width: 100%;
+        /* Botão ocupa a largura toda para facilitar o toque com o polegar */
+        padding: 15px;
+        /* Aumenta a área de clique */
+        font-size: 1.1rem;
+    }
+
+    .laps-container {
+        max-height: 40vh;
+        /* Limita a lista a 40% da altura da tela do celular */
+        margin-top: 15px;
+    }
+
+    li {
+        font-size: 0.9rem;
+        /* Diminui o texto das voltas para caber em uma linha só */
+    }
+}
